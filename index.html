@@ -141,36 +141,6 @@
     <img id="lightbox-image" alt="">
     <div class="lightbox-bar"><button id="lb-prev" aria-label="Предыдущая фотография">←</button><span id="lb-caption"></span><button id="lb-next" aria-label="Следующая фотография">→</button></div>
   </dialog>
-<div class="music-dock">
-  <button class="music-toggle" type="button" aria-expanded="false" aria-controls="music-panel">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg>
-    <span>Видео</span><span class="music-indicator" aria-hidden="true"></span>
-  </button>
-  <section class="music-panel" id="music-panel" aria-label="Видеоплеер" hidden>
-    <div class="music-head">
-      <div><p class="music-kicker">NEKADR / PLAYER</p><h2>Видеоплеер</h2></div>
-      <button class="music-close" type="button" aria-label="Закрыть плеер">×</button>
-    </div>
-    <div class="music-video"><video id="local-video" src="assets/spider.mp4" preload="metadata" playsinline aria-label="Монтаж 02"></video></div>
-    <div class="music-track"><strong id="music-title">Монтаж 02</strong><span>Локальное видео</span></div>
-    <label class="music-sr" for="music-playlist">Выбрать видео</label>
-    <select id="music-playlist" class="music-playlist">
-      <option value="0">Монтаж 02</option>
-      <option value="1">Монтаж 01</option>
-      <option value="3">Монтаж 03</option>
-    </select>
-    <label class="music-sr" for="music-seek">Позиция воспроизведения</label>
-    <input id="music-seek" class="music-seek" type="range" min="0" max="100" step="0.1" value="0" disabled>
-    <div class="music-times"><span id="music-current">0:00</span><span id="music-duration">0:00</span></div>
-    <div class="music-controls">
-      <button id="music-play" class="music-play" type="button" aria-label="Воспроизвести">▶</button>
-      <button id="music-repeat" class="music-icon" type="button" aria-label="Повтор" aria-pressed="false" title="Повтор">↻</button>
-      <button id="music-mute" class="music-icon" type="button" aria-label="Выключить звук" title="Звук">◖))</button>
-      <label class="music-sr" for="music-volume">Громкость</label>
-      <input id="music-volume" type="range" min="0" max="100" value="75" aria-label="Громкость">
-    </div>
-    <p id="music-status" class="music-status" role="status">Готово к воспроизведению</p>
-  </section>
 </div>
 
 </body>
