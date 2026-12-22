@@ -22,11 +22,14 @@ const hero=$('#hero-image');
 const slideDuration=5000;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let autoTimer, lightboxShots=shots;
+let heroAnimation;
 function restartZoom(){
-  hero.classList.remove('is-zooming');
+  heroAnimation?.cancel();
   if(reducedMotion.matches)return;
-  void hero.offsetWidth;
-  hero.classList.add('is-zooming');
+  heroAnimation=hero.animate(
+    [{transform:'scale(1)'},{transform:'scale(1.08)'}],
+    {duration:slideDuration,easing:'linear',fill:'forwards'}
+  );
 }
 function scheduleSlide(){
   clearTimeout(autoTimer);
@@ -38,7 +41,6 @@ function showSlide(index) {
   slide=(index+heroShots.length)%heroShots.length;
   const shot=heroShots[slide];
   clearTimeout(slideTimer);
-  hero.classList.remove('is-zooming');
   hero.classList.add('changing');
   slideTimer=setTimeout(()=>{
     hero.src=shot.src; hero.alt=shot.alt;
@@ -54,7 +56,7 @@ $('#prev').addEventListener('click',()=>showSlide(slide-1));
 $('#next').addEventListener('click',()=>showSlide(slide+1));
 document.addEventListener('visibilitychange',()=>{
   clearTimeout(autoTimer);
-  hero.classList.remove('is-zooming');
+  heroAnimation?.cancel();
   if(!document.hidden){restartZoom();scheduleSlide()}
 });
 reducedMotion.addEventListener('change',()=>{
